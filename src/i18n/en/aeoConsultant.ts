@@ -42,7 +42,9 @@ const en = {
     types2: "If you are not sure which you need, ask yourself whether you know what to fix. If you do, a freelancer is enough. If you do not, you need someone who will tell you.",
 
     doesTitle: "What an AEO consultant does for an e-commerce brand",
-    does1: "Answer engine optimisation (AEO) is the work of getting a brand named and described correctly when someone asks an AI assistant a buying question. For an online shop, that work falls into five parts.",
+    /* The opening words link to /blog/what-is-aeo; see BlogAeoConsultant.tsx. */
+    does1Link: "Answer engine optimisation (AEO)",
+    does1: " is the work of getting a brand named and described correctly when someone asks an AI assistant a buying question. For an online shop, that work falls into five parts.",
     doesList: [
         { lead: "Audit what the assistants say now.", body: " Ask ChatGPT, Perplexity, Gemini and Google the questions your customers ask, and record which brands are named, what is said about yours, and which sources are cited." },
         { lead: "Fix product and collection pages.", body: " Assistants repeat what they can read. Descriptions that state plainly what the product is, who it is for and how it differs give them something to repeat." },

@@ -71,4 +71,8 @@ const en = {
     ctaButton: "Get a free AI search check",
 };
 
+/* EN only, under the AI section's intro text. Kept outside `en` so the
+   Portuguese copy (typed as `typeof en`) needs no matching line. */
+export const aiReadMore = { before: "New to the term? Read ", link: "What is AEO?" };
+
 export default en;
