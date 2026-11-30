@@ -8,6 +8,7 @@ import { AiImpressionsChart, AiVisibilityChart, OutcomesBar } from "../component
 import { caseStudyJsonLd } from "../lib/schema";
 import { useLang } from "../hooks/useLang";
 import COPY from "../i18n/caseStudySeo";
+import { aiReadMore } from "../i18n/en/caseStudySeo";
 import { decimal } from "../lib/format";
 import type { Lang } from "../lib/i18n";
 
@@ -20,7 +21,7 @@ import type { Lang } from "../lib/i18n";
    with no figures; this study, with its May to August 2026 results, replaced
    it in 62a85a4, so the English date is that commit's. */
 const PUBLISHED = { en: "2026-08-26T12:38:06+01:00", pt: "2026-10-19T18:35:44+01:00" };
-const MODIFIED = { en: "2026-11-02", pt: "2026-11-02" };
+const MODIFIED = { en: "2026-11-30", pt: "2026-11-02" };
 
 /* Legend colours, in the order of the outcomes bar. */
 const OUTCOME_COLOURS = ["var(--positive)", "var(--text-secondary)", "var(--negative)"];
@@ -283,9 +284,14 @@ export default function CaseStudySEO() {
                     <h2 style={{ fontSize: "1.75rem", marginBottom: "1.25rem", color: "var(--text-primary)" }}>
                         {c.aiTitle}
                     </h2>
-                    <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "2.5rem" }}>
+                    <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: lang === "en" ? "1rem" : "2.5rem" }}>
                         {c.aiText}
                     </p>
+                    {lang === "en" && (
+                        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "2.5rem" }}>
+                            {aiReadMore.before}<Link to={to("/blog/what-is-aeo")} style={{ color: "var(--accent-text)", fontWeight: 600 }}>{aiReadMore.link}</Link>
+                        </p>
+                    )}
 
                     <div className="aeo-stats">
                         {c.aiStats.map((stat) => (

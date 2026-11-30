@@ -9,6 +9,7 @@ import { useLang } from "../hooks/useLang";
 import type { Lang } from "../lib/i18n";
 import { blogPostingNode, breadcrumbNode, faqNode, withEntities } from "../lib/schema";
 import COPY from "../i18n/blogWhatIsAeo";
+import { searchConsole } from "../i18n/en/blogWhatIsAeo";
 import type { Para, Rich } from "../i18n/en/blogWhatIsAeo";
 
 /* Renders /blog/what-is-aeo and /pt/blog/o-que-e-aeo from
@@ -20,7 +21,7 @@ const OG_IMAGE = "/og/og-blog-aeo.png";
    MODIFIED, in the language that changed, with the visible text. The byline
    renders these same strings, so page and schema always agree. */
 const PUBLISHED = { en: "2026-07-13", pt: "2026-10-19T18:35:44+01:00" };
-const MODIFIED = { en: "2026-11-02", pt: "2026-11-02" };
+const MODIFIED = { en: "2026-11-30", pt: "2026-11-02" };
 
 /* BlogPosting in both languages. FAQ drives both the visible section and the
    FAQPage schema, so they can't drift. */
@@ -89,9 +90,11 @@ export default function BlogWhatIsAEO() {
                 <Byline published={PUBLISHED[lang]} modified={MODIFIED[lang]} readTime={t.readTime} />
 
                 <blockquote style={{ ...calloutBox, margin: "0 0 1.25rem" }}>
-                    <p style={{ fontSize: "1.15rem", lineHeight: 1.7, color: "var(--text-primary)", fontWeight: 500, margin: 0 }}>
-                        {t.definition}
-                    </p>
+                    {[t.definition].flat().map((d, i, all) => (
+                        <p key={i} style={{ fontSize: "1.15rem", lineHeight: 1.7, color: "var(--text-primary)", fontWeight: 500, margin: i < all.length - 1 ? "0 0 1rem" : 0 }}>
+                            {d}
+                        </p>
+                    ))}
                 </blockquote>
                 <p style={P}>
                     {t.intro}
@@ -105,6 +108,13 @@ export default function BlogWhatIsAEO() {
 
                 <h2 style={H2}>{t.work.h2}</h2>
                 {t.work.paras.map(para)}
+
+                {lang === "en" && (
+                    <>
+                        <h2 style={H2}>{searchConsole.h2}</h2>
+                        {searchConsole.paras.map(para)}
+                    </>
+                )}
 
                 <h2 style={H2}>{t.example.h2}</h2>
                 {t.example.paras.map(para)}

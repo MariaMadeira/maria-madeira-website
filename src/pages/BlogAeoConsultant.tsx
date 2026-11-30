@@ -16,7 +16,7 @@ const OG_IMAGE = "/og/og-blog-aeo-consultant.png";
 /* The date the post shows. Bump MODIFIED with the visible text; the byline
    renders these same strings. */
 const PUBLISHED = "2026-11-12";
-const MODIFIED = "2026-11-12";
+const MODIFIED = "2026-11-30";
 /* The same request form the /pricing check button opens. */
 const AI_CHECK_CONTACT = "/contact?topic=ai-search-check";
 
@@ -134,7 +134,7 @@ export default function BlogAeoConsultant() {
                 <p style={P}>{t.types2}</p>
 
                 <h2 style={H2}>{t.doesTitle}</h2>
-                <p style={P}>{t.does1}</p>
+                <p style={P}><Link to={to("/blog/what-is-aeo")} style={linkStyle}>{t.does1Link}</Link>{t.does1}</p>
                 <ol style={OL}>
                     {t.doesList.map((item) => <li key={item.lead}><strong style={strong}>{item.lead}</strong>{item.body}</li>)}
                 </ol>
